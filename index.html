@@ -326,17 +326,17 @@ const WEEKS = [
       best:   { pick: "49ers moneyline", game: "Vikings at 49ers (Mexico City)", odds: -162,
                 posted: "2026-11-18T21:45", kickoff: "2026-11-22T20:20", result: "pending" },
       parlay: { odds: 348, posted: "2026-11-18T21:41", kickoff: "2026-11-22T13:00", legs: [
-        { pick: "George Pickens 5+ receptions", game: "Titans at Cowboys", result: "pending" },
-        { pick: "Patrick Mahomes 2+ passing TDs", game: "Cardinals at Chiefs", result: "pending" },
-        { pick: "Jonah Coleman 17+ rushing attempts", game: "Raiders at Broncos", result: "pending" }
+        { pick: "George Pickens 5+ receptions", game: "Titans at Cowboys", result: "win" },
+        { pick: "Patrick Mahomes 2+ passing TDs", game: "Cardinals at Chiefs", result: "win" },
+        { pick: "Jonah Coleman 17+ rushing attempts", game: "Raiders at Broncos", result: "win" }
       ] } },
     evan: {
       best:   { pick: "Luther Burden III 50+ receiving yards", game: "Saints at Bears", odds: -188,
-                posted: "2026-11-18T21:48", kickoff: "2026-11-22T13:00", result: "pending" },
+                posted: "2026-11-18T21:48", kickoff: "2026-11-22T13:00", result: "loss" },
       parlay: { odds: 312, posted: "2026-11-18T21:48", kickoff: "2026-11-19T20:15", legs: [
-        { pick: "David Montgomery 50+ rushing yards", game: "Colts at Texans (Thursday)", result: "pending" },
-        { pick: "Jaylen Warren over 95.5 rushing + receiving yards", game: "Steelers at Eagles", result: "pending" },
-        { pick: "Kyle Monangai 40+ rushing + receiving yards", game: "Saints at Bears", result: "pending" }
+        { pick: "David Montgomery 50+ rushing yards", game: "Colts at Texans (Thursday)", result: "win" },
+        { pick: "Jaylen Warren over 95.5 rushing + receiving yards", game: "Steelers at Eagles", result: "loss" },
+        { pick: "Kyle Monangai 40+ rushing + receiving yards", game: "Saints at Bears", result: "loss" }
       ] } } },
 ];
 
@@ -595,7 +595,7 @@ document.getElementById("rules").innerHTML = [
   ["Head to head", names.join(" and ") + " each post a best bet and a parlay every week. Most money wins the season."],
   ["Best bet limit", "No favorite heavier than " + fmtOdds(CONFIG.maxFavorite) + ". At that price you need to win " + breakEvenText(CONFIG.maxFavorite) + " to break even."],
   ["Parlay minimum", "At least " + CONFIG.parlayMinLegs + " legs, and the parlay has to pay " + fmtOdds(CONFIG.parlayMinOdds) + " or better."],
-  ["No insurance", "No parlay insurance or injury protection. If a leg loses, the parlay loses."],
+  ["Base odds only", "Every bet counts at the regular DraftKings odds. No profit boosts, odds boosts, promos, parlay insurance, or injury protection. If a leg loses, the parlay loses."],
   ["Set stakes", fmtMoney(CONFIG.stakes.best, false) + " on every best bet and " + fmtMoney(CONFIG.stakes.parlay, false) + " on every parlay, every week. No more, no less. Pick any bet you want, but the dollar amount never changes."]
 ].map(([t, d]) => `<div class="rule"><b>${t}</b><span>${d}</span></div>`).join("");
 
