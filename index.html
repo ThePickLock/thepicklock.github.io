@@ -288,7 +288,7 @@ const CONFIG = {
   ],
   season: "2026 NFL Season",
   startWeek: 11,                    // first week on the record
-  currentWeek: 11,                  // the week shown on the front page
+  currentWeek: 12,                  // the week shown on the front page
   stakes: { best: 1000, parlay: 250 }, // set dollar amount for each ticket, every week
   maxFavorite: -200,                // best bet can't be a heavier favorite than this
   parlayMinLegs: 3,                 // fewest legs allowed in a parlay
@@ -337,6 +337,26 @@ const WEEKS = [
         { pick: "David Montgomery 50+ rushing yards", game: "Colts at Texans (Thursday)", result: "win" },
         { pick: "Jaylen Warren over 95.5 rushing + receiving yards", game: "Steelers at Eagles", result: "loss" },
         { pick: "Kyle Monangai 40+ rushing + receiving yards", game: "Saints at Bears", result: "loss" }
+      ] } } },
+  { week: 12,
+    collin: {
+      best:   { pick: "49ers moneyline", game: "Seahawks at 49ers", odds: -179,
+                posted: "2026-11-24T21:02", kickoff: "2026-11-29T16:25", result: "pending" },
+      parlay: { odds: 372, posted: "2026-11-24T21:02", kickoff: "2026-11-26T13:00", legs: [
+        { pick: "Bears moneyline", game: "Bears at Lions (Thanksgiving)", result: "pending" },
+        { pick: "Chiefs moneyline", game: "Chiefs at Bills (Thanksgiving)", result: "pending" },
+        { pick: "Cowboys moneyline", game: "Eagles at Cowboys (Thanksgiving)", result: "pending" }
+      ] } },
+    evan: {
+      best:   { pick: "Blake Corum anytime TD", game: "Packers at Rams (Wednesday)", odds: 130,
+                posted: "2026-11-24T21:02", kickoff: "2026-11-25T20:00", result: "pending" },
+      parlay: { odds: 313, posted: "2026-11-24T21:02", kickoff: "2026-11-25T20:00", legs: [
+        { pick: "Kyren Williams 40+ rushing yards", game: "Packers at Rams (Wednesday)", result: "pending" },
+        { pick: "Christian Watson 40+ receiving yards", game: "Packers at Rams (Wednesday)", result: "pending" },
+        { pick: "Matthew Golden 40+ receiving yards", game: "Packers at Rams (Wednesday)", result: "pending" },
+        { pick: "Luther Burden III 4+ receptions", game: "Bears at Lions (Thanksgiving)", result: "pending" },
+        { pick: "Amon-Ra St. Brown 6+ receptions", game: "Bears at Lions (Thanksgiving)", result: "pending" },
+        { pick: "CeeDee Lamb 6+ receptions", game: "Eagles at Cowboys (Thanksgiving)", result: "pending" }
       ] } } },
 ];
 
