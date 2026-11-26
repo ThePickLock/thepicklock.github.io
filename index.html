@@ -153,6 +153,23 @@ main { padding: 28px 0 56px; display: grid; gap: 34px; }
 #chart text { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
 #chart text.empty-msg { font-family: var(--body); font-size: 15px; }
 
+/* Heartbreak wall */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.hb { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--who); border-radius: 0 12px 12px 0; padding: 14px 18px; display: grid; gap: 8px; }
+.hb.collin { --who: var(--collin); }
+.hb.evan { --who: var(--evan); }
+.hb .hb-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.hb .hb-top b { font-family: var(--display); font-size: 19px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--who); }
+.hb .hb-top span { font-size: 13px; color: var(--muted); }
+.hb .killer { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+.hb .killer .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--loss-soft); color: var(--loss); margin-top: 1px; }
+.hb .killer strong { font-weight: 600; }
+.hb .killer em { display: block; font-style: normal; color: var(--loss); font-size: 14px; }
+.hb .lost-out { font-size: 14px; color: var(--muted); }
+.hb .lost-out .num { color: var(--ink); }
+.wall .empty { color: var(--muted); font-size: 14px; background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 18px; }
+.legs .note { display: block; font-size: 13px; color: var(--loss); }
+
 /* Rules */
 .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .rule { border-left: 4px solid var(--orange); background: var(--surface); padding: 12px 16px; border-radius: 0 10px 10px 0; }
@@ -245,6 +262,14 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 40px; }
     </section>
 
     <section>
+      <div class="section-head">
+        <h2>Heartbreak <em>Wall</em></h2>
+        <p>Parlays that died by one leg or one yard</p>
+      </div>
+      <div class="wall" id="wall"></div>
+    </section>
+
+    <section>
       <div class="section-head"><h2>House Rules</h2></div>
       <div class="rules" id="rules"></div>
     </section>
@@ -304,6 +329,9 @@ const CONFIG = {
    Parlay odds: put the total DraftKings price in "odds" on the parlay.
    Leg odds are optional. If a leg pushes or is voided, add "paidOdds"
    with what DraftKings actually paid.
+   Optional "note" on a leg shows under it, like "1 catch for 39 yards. Needed 40."
+   Add heartbreak: true to a leg to put that parlay on the Heartbreak Wall.
+   Parlays that lose with every other leg hitting go there on their own.
 
    Example of one week:
    { week: 11,
@@ -349,11 +377,11 @@ const WEEKS = [
       ] } },
     evan: {
       best:   { pick: "Blake Corum anytime TD", game: "Packers at Rams (Wednesday)", odds: 130,
-                posted: "2026-11-24T21:02", kickoff: "2026-11-25T20:00", result: "pending" },
+                posted: "2026-11-24T21:02", kickoff: "2026-11-25T20:00", result: "win" },
       parlay: { odds: 313, posted: "2026-11-24T21:02", kickoff: "2026-11-25T20:00", legs: [
-        { pick: "Kyren Williams 40+ rushing yards", game: "Packers at Rams (Wednesday)", result: "pending" },
-        { pick: "Christian Watson 40+ receiving yards", game: "Packers at Rams (Wednesday)", result: "pending" },
-        { pick: "Matthew Golden 40+ receiving yards", game: "Packers at Rams (Wednesday)", result: "pending" },
+        { pick: "Kyren Williams 40+ rushing yards", game: "Packers at Rams (Wednesday)", result: "win" },
+        { pick: "Christian Watson 40+ receiving yards", game: "Packers at Rams (Wednesday)", result: "win" },
+        { pick: "Matthew Golden 40+ receiving yards", game: "Packers at Rams (Wednesday)", result: "loss", heartbreak: true, note: "1 catch for 39 yards. Needed 40." },
         { pick: "Luther Burden III 4+ receptions", game: "Bears at Lions (Thanksgiving)", result: "pending" },
         { pick: "Amon-Ra St. Brown 6+ receptions", game: "Bears at Lions (Thanksgiving)", result: "pending" },
         { pick: "CeeDee Lamb 6+ receptions", game: "Eagles at Cowboys (Thanksgiving)", result: "pending" }
@@ -481,7 +509,7 @@ function ticketHTML(b) {
   } else {
     body = `<ul class="legs">${b.legs.map(l => {
       const mark = l.result === "win" ? "✓" : l.result === "loss" ? "✕" : l.result === "push" ? "P" : "";
-      return `<li><span class="dot ${l.result}">${mark}</span><span>${niceText(l.pick)}<span class="game">${esc(l.game)}</span></span><span class="num">${typeof l.odds === "number" ? fmtOdds(l.odds) : ""}</span></li>`;
+      return `<li><span class="dot ${l.result}">${mark}</span><span>${niceText(l.pick)}<span class="game">${esc(l.game)}</span>${l.note ? '<span class="note">' + esc(l.note) + "</span>" : ""}</span><span class="num">${typeof l.odds === "number" ? fmtOdds(l.odds) : ""}</span></li>`;
     }).join("")}</ul>`;
   }
   const outcome = b.result === "pending" ? ["To win", fmtMoney(b.toWin, false)] : ["Result", fmtMoney(b.profit)];
@@ -601,6 +629,29 @@ document.getElementById("board").innerHTML = CONFIG.players.map(p => {
     g += `<circle cx="${x(n - 1)}" cy="${y(series[p.key].at(-1))}" r="5" fill="${col(p.key)}"/>`;
   });
   svg.innerHTML = g;
+})();
+
+/* ---------- Heartbreak wall ---------- */
+(function drawWall() {
+  const hearts = BETS.filter(b => {
+    if (b.type !== "parlay" || b.result !== "loss") return false;
+    const lost = b.legs.filter(l => l.result === "loss");
+    const othersHit = b.legs.every(l => l.result === "loss" || l.result === "win" || l.result === "push");
+    return (lost.length === 1 && othersHit) || b.legs.some(l => l.heartbreak);
+  }).reverse();
+  const el = document.getElementById("wall");
+  if (!hearts.length) {
+    el.innerHTML = '<div class="empty">No heartbreaks yet. When a parlay loses by a single leg, it lands here.</div>';
+    return;
+  }
+  el.innerHTML = hearts.map(b => {
+    const k = b.legs.find(l => l.heartbreak) || b.legs.find(l => l.result === "loss");
+    return `<div class="hb ${b.who}">
+      <div class="hb-top"><b>${esc(NAME[b.who])}</b><span>Week ${b.week} \u00b7 ${fmtOdds(b.odds)} \u00b7 ${b.legs.length} legs</span></div>
+      <div class="killer"><span class="dot">\u2715</span><span><strong>${niceText(k.pick)}</strong>${k.note ? "<em>" + esc(k.note) + "</em>" : ""}</span></div>
+      <div class="lost-out">Would have paid <span class="num">${fmtMoney(b.stake + b.toWin, false)}</span> on ${fmtMoney(b.stake, false)}</div>
+    </div>`;
+  }).join("");
 })();
 
 /* ---------- Rules ---------- */
