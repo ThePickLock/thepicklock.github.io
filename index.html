@@ -313,7 +313,7 @@ const CONFIG = {
   ],
   season: "2026 NFL Season",
   startWeek: 11,                    // first week on the record
-  currentWeek: 12,                  // the week shown on the front page
+  currentWeek: 13,                  // the week shown on the front page
   stakes: { best: 1000, parlay: 250 }, // set dollar amount for each ticket, every week
   maxFavorite: -200,                // best bet can't be a heavier favorite than this
   parlayMinLegs: 3,                 // fewest legs allowed in a parlay
@@ -385,6 +385,23 @@ const WEEKS = [
         { pick: "Luther Burden III 4+ receptions", game: "Bears at Lions (Thanksgiving)", result: "loss", note: "3 catches. Needed 4." },
         { pick: "Amon-Ra St. Brown 6+ receptions", game: "Bears at Lions (Thanksgiving)", result: "win" },
         { pick: "CeeDee Lamb 6+ receptions", game: "Eagles at Cowboys (Thanksgiving)", result: "win" }
+      ] } } },
+  { week: 13,
+    collin: {
+      best:   { pick: "49ers -3.5", game: "49ers at Giants", odds: -167,
+                posted: "2026-12-03T12:43", kickoff: "2026-12-06T13:00", result: "pending" },
+      parlay: { odds: 545, posted: "2026-12-03T12:43", kickoff: "2026-12-03T20:15", legs: [
+        { pick: "Chiefs moneyline", game: "Chiefs at Rams (Thursday)", result: "pending" },
+        { pick: "Bears moneyline", game: "Jaguars at Bears", result: "pending" },
+        { pick: "Steelers moneyline", game: "Texans at Steelers (Sunday night)", result: "pending" }
+      ] } },
+    evan: {
+      best:   { pick: "Blake Corum anytime TD", game: "Chiefs at Rams (Thursday)", odds: -120,
+                posted: "2026-12-03T14:08", kickoff: "2026-12-03T20:15", result: "pending" },
+      parlay: { odds: 338, posted: "2026-12-03T14:08", kickoff: "2026-12-06T13:00", legs: [
+        { pick: "Caleb Williams 225+ passing yards", game: "Jaguars at Bears", result: "pending" },
+        { pick: "Bears moneyline", game: "Jaguars at Bears", result: "pending" },
+        { pick: "D'Andre Swift 40+ rushing yards", game: "Jaguars at Bears", result: "pending" }
       ] } } },
 ];
 
@@ -647,8 +664,8 @@ document.getElementById("board").innerHTML = CONFIG.players.map(p => {
   el.innerHTML = hearts.map(b => {
     const k = b.legs.find(l => l.heartbreak) || b.legs.find(l => l.result === "loss");
     return `<div class="hb ${b.who}">
-      <div class="hb-top"><b>${esc(NAME[b.who])}</b><span>Week ${b.week} \u00b7 ${fmtOdds(b.odds)} \u00b7 ${b.legs.length} legs</span></div>
-      <div class="killer"><span class="dot">\u2715</span><span><strong>${niceText(k.pick)}</strong>${k.note ? "<em>" + esc(k.note) + "</em>" : ""}</span></div>
+      <div class="hb-top"><b>${esc(NAME[b.who])}</b><span>Week ${b.week} · ${fmtOdds(b.odds)} · ${b.legs.length} legs</span></div>
+      <div class="killer"><span class="dot">✕</span><span><strong>${niceText(k.pick)}</strong>${k.note ? "<em>" + esc(k.note) + "</em>" : ""}</span></div>
       <div class="lost-out">Would have paid <span class="num">${fmtMoney(b.stake + b.toWin, false)}</span> on ${fmtMoney(b.stake, false)}</div>
     </div>`;
   }).join("");
