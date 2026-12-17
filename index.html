@@ -313,7 +313,7 @@ const CONFIG = {
   ],
   season: "2026 NFL Season",
   startWeek: 11,                    // first week on the record
-  currentWeek: 14,                  // the week shown on the front page
+  currentWeek: 15,                  // the week shown on the front page
   stakes: { best: 1000, parlay: 250 }, // set dollar amount for each ticket, every week
   maxFavorite: -200,                // best bet can't be a heavier favorite than this
   parlayMinLegs: 3,                 // fewest legs allowed in a parlay
@@ -419,6 +419,23 @@ const WEEKS = [
         { pick: "Christian McCaffrey anytime TD", game: "Rams at 49ers", result: "loss", note: "No TD. His 11 game streak ended." },
         { pick: "James Cook anytime TD", game: "Bills at Packers (Sunday night)", result: "win" },
         { pick: "Ashton Jeanty anytime TD", game: "Chargers at Raiders", result: "loss" }
+      ] } } },
+  { week: 15,
+    collin: {
+      best:   { pick: "49ers -7.5", game: "49ers at Chargers (Thursday)", odds: -158,
+                posted: "2026-12-17T11:27", kickoff: "2026-12-17T20:15", result: "pending" },
+      parlay: { odds: 355, posted: "2026-12-17T11:27", kickoff: "2026-12-17T20:15", legs: [
+        { pick: "McCaffrey or Kittle first TD", game: "49ers at Chargers (Thursday)", result: "pending" },
+        { pick: "Blake Corum anytime TD", game: "Cowboys at Rams", result: "pending" },
+        { pick: "Broncos moneyline", game: "Broncos at Raiders", result: "pending" }
+      ] } },
+    evan: {
+      best:   { pick: "Bears moneyline", game: "Bears at Bills (Saturday night)", odds: 130,
+                posted: "2026-12-17T11:27", kickoff: "2026-12-19T20:20", result: "pending" },
+      parlay: { odds: 361, posted: "2026-12-17T11:27", kickoff: "2026-12-20T13:00", legs: [
+        { pick: "Bengals -3.5", game: "Bengals at Panthers", result: "pending" },
+        { pick: "Browns +3", game: "Browns at Giants", result: "pending" },
+        { pick: "Steelers +4.5", game: "Ravens at Steelers", result: "pending" }
       ] } } },
 ];
 
