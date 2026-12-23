@@ -313,7 +313,7 @@ const CONFIG = {
   ],
   season: "2026 NFL Season",
   startWeek: 11,                    // first week on the record
-  currentWeek: 15,                  // the week shown on the front page
+  currentWeek: 16,                  // the week shown on the front page
   stakes: { best: 1000, parlay: 250 }, // set dollar amount for each ticket, every week
   maxFavorite: -200,                // best bet can't be a heavier favorite than this
   parlayMinLegs: 3,                 // fewest legs allowed in a parlay
@@ -436,6 +436,23 @@ const WEEKS = [
         { pick: "Bengals -3.5", game: "Bengals at Panthers", result: "loss" },
         { pick: "Browns +3", game: "Browns at Giants", result: "loss" },
         { pick: "Steelers +4.5", game: "Ravens at Steelers", result: "win", note: "Covered with a 13–13 tie." }
+      ] } } },
+  { week: 16,
+    collin: {
+      best:   { pick: "49ers moneyline", game: "49ers at Chiefs", odds: -182,
+                posted: "2026-12-23T17:03", kickoff: "2026-12-27T16:25", result: "pending" },
+      parlay: { odds: 306, posted: "2026-12-23T17:03", kickoff: "2026-12-25T13:00", legs: [
+        { pick: "Bears moneyline", game: "Packers at Bears (Christmas)", result: "pending" },
+        { pick: "Bills moneyline", game: "Bills at Broncos (Christmas)", result: "pending" },
+        { pick: "Panthers moneyline", game: "Panthers at Steelers", result: "pending" }
+      ] } },
+    evan: {
+      best:   { pick: "Bears moneyline", game: "Packers at Bears (Christmas)", odds: -178,
+                posted: "2026-12-23T17:03", kickoff: "2026-12-25T13:00", result: "pending" },
+      parlay: { odds: 424, posted: "2026-12-23T17:03", kickoff: "2026-12-25T16:30", legs: [
+        { pick: "James Cook anytime TD", game: "Bills at Broncos (Christmas)", result: "pending" },
+        { pick: "Blake Corum anytime TD", game: "Rams at Seahawks (Christmas)", result: "pending" },
+        { pick: "Chuba Hubbard anytime TD", game: "Panthers at Steelers", result: "pending" }
       ] } } },
 ];
 
